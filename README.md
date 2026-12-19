@@ -21,6 +21,25 @@ A full-stack student directory built with React, Vite, Tailwind CSS, Express, an
 
 ## Setup
 
+### Run from a fresh clone (Windows PowerShell)
+
+Install Node.js 20.19 or newer, Git, and MongoDB Community Server, then clone the project and create local environment files:
+
+```powershell
+git clone https://github.com/Alam532/student-management.git
+Set-Location student-management
+if (-not (Test-Path .\server\.env)) { Copy-Item .\server\.env.example .\server\.env }
+if (-not (Test-Path .\client\.env)) { Copy-Item .\client\.env.example .\client\.env }
+```
+
+Edit `server/.env` and set `ADMIN_EMAIL` and a unique `ADMIN_PASSWORD` of at least 8 characters. Generate a private JWT secret locally with:
+
+```powershell
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+Put the generated value in `JWT_SECRET`. There is intentionally no shared admin password in the repository. Both `.env` files are ignored by Git; keep passwords and generated secrets there, never in the README or a commit. Then continue with the setup steps below to install dependencies, seed the administrator, and start the API and frontend.
+
 ### 1. Configure the API
 
 In PowerShell:
